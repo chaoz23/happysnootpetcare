@@ -46,7 +46,11 @@ form.onsubmit=e=>{
   e.preventDefault()
   const {care,pets,area,dates,notes}=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
   const question=care==='Free meet-and-greet'?'Could we arrange a free meet-and-greet?':'Could you confirm availability and rates?'
-  draft.value=['Hi Brenna! I found Happy Snoot online.', 'Care: '+care,'Pets: '+pets,'Area: '+area,'Schedule: '+dates,notes,question].filter(Boolean).join('\n')
+  const hike=care==='One-off hike'
+  const lines=hike
+    ? ['Hi Brenna! Could we schedule a one-off hike?', 'Dog: '+pets, 'Area: '+area, 'Preferred dates: '+dates, notes, 'What distance would you recommend, and how much would it cost?']
+    : ['Hi Brenna! I found Happy Snoot online.', 'Care: '+care,'Pets: '+pets,'Area: '+area,'Schedule: '+dates,notes,question]
+  draft.value=lines.filter(Boolean).join('\n')
   form.hidden=true
   preview.hidden=false
   updateSMS()
