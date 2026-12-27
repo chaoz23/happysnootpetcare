@@ -156,3 +156,78 @@ function openPhoneDraft(){
 }
 window.addEventListener('hashchange',openPhoneDraft)
 openPhoneDraft()
+
+// The first photo remains visible without JavaScript.
+function setupAdventurePhotos(gallery){
+  const images=[...gallery.querySelectorAll('img')]
+  const controls=gallery.querySelector('.photo-controls')
+  const [toggle,previous,next]=controls.querySelectorAll('button')
+  const counter=controls.querySelector('.photo-nav span')
+  const caption=controls.querySelector('.photo-caption')
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+  let index=0, paused=reduced.matches, visible=false, timer
+
+  function schedule(){
+    clearTimeout(timer)
+    if(!paused && visible && !document.hidden && !dialog.open){
+      timer=setTimeout(()=>{if(!dialog.open) show(1,false)},5500)
+    }
+  }
+  function setPaused(value){
+    paused=value
+    toggle.classList.toggle('paused',paused)
+    toggle.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow')
+    schedule()
+  }
+  function show(step,manual=true){
+    if(manual) setPaused(true)
+    let target=index
+    for(let i=0;i<images.length;i++){
+      target=(target+step+images.length)%images.length
+      if(images[target].naturalWidth) break
+    }
+    if(target!==index && images[target].naturalWidth){
+      images[index].setAttribute('aria-hidden','true')
+      index=target
+      images[index].removeAttribute('aria-hidden')
+      counter.textContent=(index+1)+' / '+images.length
+      if(manual) caption.textContent='Photo '+(index+1)+' of '+images.length+'. '+images[index].alt
+    }
+    schedule()
+  }
+  toggle.onclick=()=>setPaused(!paused)
+  previous.onclick=()=>show(-1)
+  next.onclick=()=>show(1)
+  gallery.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft' || event.key==='ArrowRight'){
+      event.preventDefault()
+      show(event.key==='ArrowLeft'?-1:1)
+    }
+  })
+  gallery.addEventListener('focusin',event=>{
+    if(event.target!==toggle && event.target.matches(':focus-visible')) setPaused(true)
+  })
+  let start
+  gallery.addEventListener('touchstart',event=>{
+    start=event.touches.length===1 && !event.target.closest('button') ? event.touches[0] : null
+  },{passive:true})
+  gallery.addEventListener('touchend',event=>{
+    if(!start) return
+    const touch=event.changedTouches[0],dx=touch.clientX-start.clientX,dy=touch.clientY-start.clientY
+    start=null
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) show(dx<0?1:-1)
+  },{passive:true})
+  reduced.addEventListener('change',()=>{if(reduced.matches) setPaused(true)})
+  document.addEventListener('visibilitychange',schedule)
+  dialog.addEventListener('close',schedule)
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      visible=entry.intersectionRatio>=.25
+      schedule()
+    },{threshold:.25}).observe(gallery)
+  }else visible=true
+  controls.hidden=false
+  setPaused(paused)
+}
+const adventure=document.querySelector('.adventure')
+if(adventure) setupAdventurePhotos(adventure)

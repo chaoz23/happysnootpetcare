@@ -65,7 +65,20 @@ article:last-child img{object-position:50% 60%}
 article p,.two p:not(.kicker,.verified),details p{color:var(--text);margin:1rem 0 1.25rem}
 article a{margin-top:auto}
 .hike{display:grid;grid-template-columns:43% 1fr;align-items:stretch;overflow:hidden;border-radius:28px;margin-top:clamp(3rem,5vw,4.5rem);text-align:left;color:var(--paper);background:var(--green)}
-.hike img{height:100%;min-height:0;object-position:50% 42%;aspect-ratio:1.5}
+.adventure{position:relative;isolation:isolate;min-width:0;overflow:hidden;touch-action:pan-y pinch-zoom;background:#254b40}
+.adventure:before{content:"";display:block;padding-top:78%}
+.adventure img{position:absolute;inset:0;height:100%;object-position:50% 42%;transition:opacity .65s ease}
+.adventure img[aria-hidden=true]{opacity:0}
+.photo-controls{position:absolute;inset:auto 14px 14px;display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+.photo-toggle,.photo-nav{display:flex;align-items:center;background:#102b23db;color:white;border-radius:40px;box-shadow:0 1px 6px #102b2324}
+.photo-controls button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.photo-controls button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.photo-controls svg{width:19px;height:19px;fill:currentColor}
+.photo-nav svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
+.photo-nav span{font-size:.875rem;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.photo-toggle:not(.paused) path:last-child,.photo-toggle.paused path:first-child{display:none}
+.photo-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(hover:hover){.photo-controls button:hover{color:var(--sun)}}
 .hike>div{align-self:center;padding:clamp(2rem,4vw,3.6rem)}
 .hike .kicker{color:#ffc358;margin-bottom:.8rem}
 .hike h3{font-size:clamp(1.9rem,3.1vw,2.75rem);line-height:1.1}
@@ -145,7 +158,7 @@ header{flex-wrap:wrap;height:auto;padding:1rem 0}.toggle:not([hidden]){order:3;d
 }
 @media(max-width:740px){
 .hike{max-width:440px;margin:2.8rem auto 0;grid-template-columns:1fr;border-radius:24px}
-.hike img{height:auto;aspect-ratio:1.35}
+.adventure:before{padding-top:81%}
 .hike>div{padding:1.6rem 1.45rem 1.9rem}
 .wrap{width:89%}header.wrap{width:91%}.brand img{width:52px}.brand{font-size:1.29rem}.brand small{font-size:.635rem;margin-top:5px}.topcall{font-size:.94rem;padding:.7rem 1rem;min-height:42px}.topcall span{display:none}.topcall b{display:block}
 .hero{display:flex;flex-direction:column;padding:2.2rem 0 5.6rem;gap:2.5rem}.intro{text-align:center}.local,.actions,.score{justify-content:center}.local{font-size:clamp(.72rem,3vw,.86rem);letter-spacing:.085em}
