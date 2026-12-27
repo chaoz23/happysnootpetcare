@@ -28,6 +28,11 @@
 .sitting-photo{position:relative;width:100%;aspect-ratio:1.45;overflow:hidden;border-radius:28px;margin-bottom:1.5rem}
 .sitting-photo img{position:absolute;left:-32%;width:152%;height:100%;object-position:50% 31%;margin:0;border-radius:0}
 @media(max-width:740px){.sitting-photo{margin-bottom:1.1rem}}
+.area-map{margin:1.75rem auto 0;max-width:490px}
+.area-map svg{width:100%;display:block;border-radius:25px;box-shadow:0 0 0 1px #163b2b17}
+.area-map figcaption{font-size:.87rem;text-align:center;margin-top:.75rem;color:var(--text)}
+@media(min-width:861px){.faq{grid-template-columns:41% 1fr;gap:6%}}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:1.2rem}.area-map{margin-top:1.35rem}}
 </style>
 </head>
 <body id="home">
@@ -127,9 +132,62 @@
 <div class="quotes"><figure><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“She’s reliable, knowledgeable about dog behavior and care, and has been a huge help with our pups who can be a challenge to walk.”</blockquote><figcaption>Paige T. · Google review</figcaption></figure>
 <figure><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Our dog is old and Brenna is gentle and keeps the schedule really well.”</blockquote><figcaption>Nancy A. · Google review</figcaption></figure></div>
 </div></section>
-<section class="wrap faq" id="faq"><div><h2>Before you book</h2><img src="trail.jpg" loading="lazy" alt="Two dogs taking a break on a wooded trail"></div>
+<section class="wrap faq" id="faq"><div><h2>Before you book</h2>
+<figure class="area-map">
+<svg viewBox="0 0 530 500" role="img" aria-labelledby="areaTitle areaDesc" xmlns="http://www.w3.org/2000/svg">
+<title id="areaTitle">Happy Snoot’s general service area</title>
+<desc id="areaDesc">A circle around the south end of Lake Washington. Renton and Kennydale are on the southeast shore. Other stops depend on Brenna’s route. The neighborhood list gives the details.</desc>
+<defs>
+<path id="lake" d="M143-5L142 26Q148 44 168 57L184 79L190 103L205 142L215 155L214 139Q213 122 221 122Q229 120 234 139L236 155Q233 164 218 164L207 172L211 186L207 193L216 207L213 219Q208 240 225 253L230 269L245 279L255 294L275 299L292 318L306 337L310 350L322 348L322 338L331 340L326 318L327 294L334 275L337 252L345 241L341 230L352 208L352 188L363 177L356 167L370 148L369 126L382 116L381 101L389 92L386 71L399 63L402 43L389 38L386 17L365 10L368-5Z"/>
+<path id="island" d="M230 54Q233 37 248 42L265 40L279 24L299 22L306 34L317 30L334 41L346 40L348 57L338 78L327 94L330 118L318 157L314 198Q311 214 300 229L285 247L272 243L256 228Q246 209 261 196L265 163L260 140L266 125L258 117L254 101L258 92L239 77Z"/>
+<circle id="town" r="6" fill="#174833" stroke="#fffcf2" stroke-width="2.6"/>
+<path id="roads" d="M93-6L90 68Q86 89 94 108L135 198L138 225L158 291L153 325L166 344L182 391L180 425L223 515M181 436L210 436L230 423L285 431L310 417L342 412Q361 393 342 359L340 325L347 279L361 241L375 171L402 112L400 70L432 26L437-6M-10 112L25 111L40 85L61 77L89 77L115 53L170 53L240 57L283 51L314 68L406 69L486 103L540 109"/>
+</defs>
+<rect width="530" height="500" fill="#f2efdf"/>
+<g fill="#dce8d4">
+<path d="M0 0H110L71 66L0 81ZM530 113L494 124L490 155L450 183L481 221L530 218ZM530 268L466 259L427 289L455 315L483 309L530 338ZM405 450L398 493L464 501L530 485L530 421L465 415Z"/>
+<path d="M0 335L36 291L79 307L133 381L142 421L106 438L0 415ZM154 265L179 278L204 318L238 344L233 372L195 353L170 309Z"/>
+</g>
+<g fill="none" stroke="white" stroke-width="3" opacity=".93">
+<path d="M109 0L104 80L154 176L180 203L186 267L232 330L282 387L301 396L323 369L335 272L388 202L467 211L530 200M15 157L203 157M89 188L211 188M102 215L210 215M27 265L220 265M104 298L206 298L235 320L260 369L286 397L294 509M2 357L123 348L154 315L186 307L218 305M124 85L179 263M168 68L159 214M128 480L168 450L238 460L277 429L335 432L411 482L534 491M246 391L333 390L362 363L530 359M349 306L406 306L429 335L534 342M366 181L444 200L529 175M417 50L442 121L432 173L461 243L386 273L381 341M49-5L53 125L121 262L138 324M351 364L422 377L482 351M237 394L219 340L165 311M357 426L530 427"/>
+</g>
+<path d="M-5 32L22 82L41 88L81 145L74 169L101 217L111 245L131 269L129 314L160 340L159 375L201 401L222 408L250 463L245 510M316 337L315 394L332 405L367 409L389 421L443 438L483 465L530 476" fill="none" stroke="#acd8e0" stroke-width="5"/>
+<use href="#lake" fill="#a5d6e2"/>
+<use href="#island" fill="#efeddb"/>
+<path d="M207 165L215 155L214 136Q213 122 221 122Q229 120 234 139L236 155Q233 164 218 164Z" fill="#95c79a"/>
+<use href="#roads" fill="none" stroke="#d8d6be" stroke-width="10"/>
+<use href="#roads" fill="none" stroke="#fffefa" stroke-width="6"/>
+<circle cx="273" cy="264" r="206" fill="#46a16a" fill-opacity=".115" stroke="#216445" stroke-width="3.6" stroke-dasharray="9 8"/>
+<g font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">
+<g fill="#697969"><text x="292" y="108">Mercer</text><text x="292" y="127">Island</text></g>
+<g fill="#225e70" font-family="Georgia, serif" font-size="20" font-style="italic" font-weight="400" transform="translate(274 261) rotate(32)"><text>Lake</text><text y="20">Washington</text></g>
+<g fill="#526861" font-size="14"><rect x="68" y="38" width="35" height="21" rx="6" fill="white"/><text x="85" y="54">I-5</text><rect x="377" y="51" width="48" height="21" rx="6" fill="white"/><text x="401" y="67">I-405</text><rect x="171" y="42" width="42" height="21" rx="6" fill="white"/><text x="192" y="58">I-90</text></g>
+</g>
+<g font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="#143c2c" stroke="#fffbee" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">
+<g text-anchor="end">
+<text x="149" y="124">Columbia City</text>
+<text x="153" y="173">Hillman City</text>
+<text x="192" y="218">Seward Park</text>
+<text x="179" y="283">Rainier Beach</text>
+<text x="221" y="325">Lakeridge</text>
+<text x="221" y="371">Skyway</text>
+</g>
+<text x="403" y="150">Newport</text>
+<text x="412" y="232">Newcastle</text>
+<text x="350" y="305">Kennydale</text>
+<text x="321" y="411" font-size="32" font-family="Georgia,serif">Renton</text>
+</g>
+<g stroke="#27583c" fill="none" stroke-width="1.6"><path d="M153 125L151 143M199 211L216 176"/></g>
+<use href="#town" x="151" y="143"/><use href="#town" x="164" y="167"/><use href="#town" x="216" y="176"/>
+<use href="#town" x="189" y="277"/><use href="#town" x="232" y="319"/><use href="#town" x="233" y="365"/>
+<use href="#town" x="392" y="144"/><use href="#town" x="401" y="226"/><use href="#town" x="339" y="299"/>
+<circle cx="302" cy="402" r="11" fill="#ffbc46" stroke="#154733" stroke-width="4"/>
+</svg>
+<figcaption>Approximate service area · Routes vary by day</figcaption>
+</figure>
+</div>
 <div class="answers">
-<details open><summary>Which neighborhoods do you serve?</summary><p>Brenna serves <strong>Renton, including Kennydale</strong>. She also makes visits in Skyway, Lakeridge, Rainier Beach, Hillman City, Columbia City, Seward Park, Newcastle and Newport when they fit her route.</p><p>To <a class="ask line" href="#contact">check availability</a>, send your neighborhood or ZIP code, preferred days and time window. Let her know how flexible the timing is. No street address needed.</p></details>
+<details open><summary>Which neighborhoods do you serve?</summary><p>Brenna serves <strong>Renton, including Kennydale</strong>. Depending on the day’s route, she also visits Skyway, Lakeridge, Rainier Beach, Hillman City, Columbia City, Seward Park, Newcastle and Newport.</p><p>To <a class="ask line" href="#contact">check availability</a>, send your neighborhood or ZIP code, preferred days and time window. Let her know how flexible the timing is. No street address needed.</p></details>
 <details><summary>How much does pet care cost?</summary><p>The first meet-and-greet is free. For a current rate, tell Brenna how many pets you have, what kind of care you need, your neighborhood and your preferred schedule. <a class="ask line" href="#contact">Request a quote</a></p></details>
 <details id="medication"><summary>What if my pet needs daily medication?</summary><p>Brenna has cared for dogs with diabetes and has experience giving pets pills and injections. When you <a class="ask line" href="#contact" data-care="Multiple services or a question">check availability</a>, mention what your pet needs and when. Brenna will confirm whether she can follow that routine before you book.</p></details>
 <details><summary>How do I get started?</summary><p>Call or text Brenna with your dates and pet details. Once you’ve checked availability and rates, arrange a free introduction to go over routines and see how your pet feels. Your booking is confirmed directly with Brenna.</p></details>
