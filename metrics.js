@@ -49,6 +49,7 @@
   const service = () => careTypes[form.elements.care.selectedIndex] || 'other'
   const sectionOf = el => sections.find(s => el.closest('#'+s)) || 'hero'
   const initialQR = dialog.open && byId('edit').hidden && !byId('preview').hidden
+  const friend = /(?:^|[?&])ref=friend(?:&|$)/.test(location.search || '')
   let source = initialQR ? 'qr' : 'direct'
   let qr = initialQR
   function once(name) {
@@ -60,15 +61,24 @@
     once(qr ? 'qr_'+action : action)
     if (!qr) {
       once('contact_intent')
+      if (friend) once('referral_intent')
+      if (ai) once('ai_intent')
       once('intent_from_'+source)
       if (action !== 'call_click') {
         once('text_intent')
         once('text_for_'+service())
       }
-    } else once('qr_contact_intent')
+    } else {
+      once('qr_contact_intent')
+      if (friend) once('referral_qr_intent')
+    }
   }
   function start() {
     once(initialQR ? 'qr_received' : 'site_visit')
+    if (ai && !initialQR) once('ai_visit')
+    if (friend) once(initialQR ? 'referral_qr_received' : 'referral_visit')
+    window.addEventListener('snoot-share-handoff', () => once('recommend_handoff'))
+    window.addEventListener('snoot-share-copy', () => once('recommend_copy'))
     if ('IntersectionObserver' in window) {
       const timers = new Map()
       const observer = new IntersectionObserver(entries => {
@@ -91,10 +101,12 @@
     document.addEventListener('click', e => {
       const el = e.target.closest('a,button,summary')
       if (!el) return
-      if (el.matches('a.ask') && dialog.open) {
+      if (el === byId('recommend')) once('recommend_tap')
+      else if (el.matches('a.ask') && dialog.open) {
         qr = false
         source = el.closest('#services') ? service() : sectionOf(el)
         once('inquiry_open')
+        if (friend) once('referral_open')
         once('open_from_'+source)
       } else if (el.matches('a[href^="tel:"]')) {
         if (!dialog.open) {
@@ -105,7 +117,10 @@
       } else if (el === byId('sms')) handoff('message_click')
       else if (el === byId('edit')) once('edit_details')
       else if (el === byId('zoom')) once('qr_enlarge')
-      else if (el.matches('a[href^="https://maps.app.goo.gl/"]')) once('google_reviews_click')
+      else if (el.matches('a[href^="https://maps.app.goo.gl/"]')) {
+        once('google_reviews_click')
+        if (friend) once('referral_reviews')
+      }
       else if (el.matches('nav a,.hero a[href="#services"]')) {
         const id = sections.find(s => el.hash === '#'+s)
         if (id) once('nav_'+id)
@@ -116,6 +131,7 @@
     form.addEventListener('submit', () => {
       if (!byId('preview').hidden) {
         once('inquiry_preview')
+        if (friend) once('referral_preview')
         once('preview_for_'+service())
       }
     })
@@ -146,13 +162,17 @@
     if (!ready) pending.push(name)
     else relay.contentWindow.postMessage(name, origin)
   }
-  const sources = ['google.com','bing.com','duckduckgo.com','facebook.com','instagram.com','nextdoor.com','yelp.com']
+  // Recognizable AI click-throughs only. Never forward a query, prompt or raw referrer.
+  const assistants = ['chatgpt.com','chat.openai.com','perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com']
+  const sources = [...assistants,'google.com','bing.com','duckduckgo.com','facebook.com','instagram.com','nextdoor.com','yelp.com']
   let ref = ''
   try {
     const host = new URL(document.referrer).hostname
     ref = sources.find(s => host === s || host.endsWith('.'+s)) || ''
   } catch {}
-  relay.src = '/measure.html' + (ref ? '?from='+ref : '')
+  if (!ref && new URLSearchParams(location.search).get('utm_source') === 'chatgpt.com') ref = 'chatgpt.com'
+  const ai = !friend && assistants.includes(ref)
+  relay.src = '/measure.html?v=friend1' + (ref ? '&from='+ref : '')
   relay.onload = () => {
     ready = true
     for (const n of pending.splice(0)) report(n)

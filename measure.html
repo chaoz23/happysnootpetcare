@@ -9,7 +9,7 @@ if (parent !== window && location.origin === 'https://happysnootpetcare.com' &&
     !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
   const id = 'G-RPRDLVZJV0'
   const source = new URLSearchParams(location.search).get('from')
-  const known = ['google.com','bing.com','duckduckgo.com','facebook.com','instagram.com','nextdoor.com','yelp.com']
+  const known = ['chatgpt.com','chat.openai.com','perplexity.ai','claude.ai','gemini.google.com','copilot.microsoft.com','google.com','bing.com','duckduckgo.com','facebook.com','instagram.com','nextdoor.com','yelp.com']
   window.dataLayer = []
   function gtag(){ window.dataLayer.push(arguments) }
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
@@ -28,7 +28,10 @@ if (parent !== window && location.origin === 'https://happysnootpetcare.com' &&
     'site_visit','contact_intent','text_intent','inquiry_open','inquiry_start','inquiry_preview',
     'edit_details','message_click','call_click','copy_success','google_reviews_click',
     'qr_received','qr_enlarge','qr_message_click','qr_call_click','qr_contact_intent','qr_copy_success',
-    'gallery_hikes','gallery_meet','faq_open'
+    'gallery_hikes','gallery_meet','faq_open',
+    'ai_visit','ai_intent','recommend_tap','recommend_handoff','recommend_copy',
+    'referral_visit','referral_reviews','referral_open','referral_preview',
+    'referral_intent','referral_qr_received','referral_qr_intent'
   ])
   for (const s of ['services','hikes','meet','reviews','faq','contact']){
     allowed.add('view_'+s)

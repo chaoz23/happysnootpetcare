@@ -12,6 +12,38 @@ document.addEventListener('keydown',e=>{
 })
 const dialog=document.querySelector('dialog'), form=get('inquiry'), preview=get('preview')
 const draft=get('draft'), statusText=preview.querySelector('[role=status]')
+// Only share these public links. The current address could contain a private QR draft.
+const friendLink = 'https://happysnootpetcare.com/?ref=friend'
+const referredVisit = /(?:^|[?&])ref=friend(?:&|$)/.test(location.search || '')
+const recommend = get('recommend'), shareStatus = get('shareStatus'), shareNote = get('shareNote')
+const recommendation = 'I recommend Brenna at Happy Snoot Pet Care in Renton.\n\nGoogle reviews\nhttps://maps.app.goo.gl/asY6msK4QoMZ1noT6\n\nServices and availability'
+recommend.hidden = false
+recommend.onclick = async () => {
+  shareStatus.textContent = ''
+  shareNote.hidden = true
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({title:'Happy Snoot Pet Care',text:recommendation,url:friendLink})
+      window.dispatchEvent(new Event('snoot-share-handoff'))
+      return
+    } catch (error) {
+      if (error.name === 'AbortError') return
+    }
+  }
+  const message = recommendation+'\n'+friendLink
+  try {
+    await navigator.clipboard.writeText(message)
+    shareStatus.textContent = 'Copied! Paste the review and website links into a message.'
+    window.dispatchEvent(new Event('snoot-share-copy'))
+  } catch {
+    shareStatus.textContent = 'Copy this note and paste it into a message.'
+    shareNote.value = message
+    shareNote.hidden = false
+    shareNote.focus()
+    shareNote.select()
+  }
+}
+
 function editDetails(){
   fromPhoneLink=false
   guide.textContent=intro
@@ -49,7 +81,7 @@ form.onsubmit=e=>{
   const hike=care==='One-off hike'
   const lines=hike
     ? ['Hi Brenna! Could we schedule a one-off hike?', 'Dog: '+pets, 'Area: '+area, 'Preferred dates: '+dates, notes, 'What distance would you recommend, and how much would it cost?']
-    : ['Hi Brenna! I found Happy Snoot online.', 'Care: '+care,'Pets: '+pets,'Area: '+area,'Schedule: '+dates,notes,question]
+    : [referredVisit ? 'Hi Brenna! A friend recommended Happy Snoot.' : 'Hi Brenna! I found Happy Snoot online.', 'Care: '+care,'Pets: '+pets,'Area: '+area,'Schedule: '+dates,notes,question]
   draft.value=lines.filter(Boolean).join('\n')
   form.hidden=true
   preview.hidden=false
@@ -98,7 +130,7 @@ function drawQR(){
   // A fragment stays out of HTTP requests. The destination number is fixed on the receiving page.
   const token=btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
   try{
-    const matrix=window.makeSnootQR('https://happysnootpetcare.com/#draft='+token)
+    const matrix=window.makeSnootQR((referredVisit ? friendLink : 'https://happysnootpetcare.com/')+'#draft='+token)
     // Four clear modules around the symbol help phone cameras locate its edges.
     const size=matrix.length+8
     let path=''
