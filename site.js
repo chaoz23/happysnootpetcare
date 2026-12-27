@@ -158,7 +158,7 @@ window.addEventListener('hashchange',openPhoneDraft)
 openPhoneDraft()
 
 // The first photo remains visible without JavaScript.
-function setupAdventurePhotos(gallery){
+function setupPhotoGallery(gallery){
   const images=[...gallery.querySelectorAll('img')]
   const controls=gallery.querySelector('.photo-controls')
   const [toggle,previous,next]=controls.querySelectorAll('button')
@@ -229,5 +229,4 @@ function setupAdventurePhotos(gallery){
   controls.hidden=false
   setPaused(paused)
 }
-const adventure=document.querySelector('.adventure')
-if(adventure) setupAdventurePhotos(adventure)
+document.querySelectorAll('[data-gallery]').forEach(setupPhotoGallery)

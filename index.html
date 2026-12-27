@@ -17,12 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=adventures1">
+<link rel="stylesheet" href="style.css?v=portraits1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Happy Snoot Pet Care","url":"https://happysnootpetcare.com/","image":"https://happysnootpetcare.com/logo.jpg","telephone":"+12066731526","areaServed":"Renton, Washington","openingHours":"Mo-Su 09:00-17:00","sameAs":"https://maps.app.goo.gl/asY6msK4QoMZ1noT6","description":"Daily and weekly dog walking and in-home dog and cat sitting."}
 </script>
 <script defer src="qr.js"></script>
-<script defer src="site.js?v=adventures1"></script>
+<script defer src="site.js?v=portraits1"></script>
 </head>
 <body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -63,10 +63,10 @@
 <div class="cards">
 <article><img loading="lazy" src="leashes.jpg" style="object-position:50% 86%" alt="Three dogs walking side by side on colorful leashes along a neighborhood street"><h3>Dog walking</h3><p>A brisk loop or a slow sniff around the block. Choose a daily or weekly schedule and tell Brenna what pace suits your dog.</p><a class="line ask" data-care="Dog walking" href="#contact">Ask about walks</a></article>
 <article><img loading="lazy" src="dog-sitting.jpg" style="object-position:50% 78%" alt="A dog in a purple bandana lying belly-up on a bed"><h3>In-home dog sitting</h3><p>Keep familiar surroundings and favorite routines while you’re away. Share your dog’s mealtimes, potty breaks and usual walks.</p><a class="line ask" data-care="Dog sitting" href="#contact">Ask about dog sitting</a></article>
-<article><img loading="lazy" src="cat.jpg" alt="A gray cat relaxing at home"><h3>In-home cat sitting</h3><p>For the cat who comes running and the one who prefers to watch from under the bed. Plan visits around meals, litter and play.</p><a class="line ask" data-care="Cat sitting" href="#contact">Ask about cat sitting</a></article>
+<article><img loading="lazy" src="cat-book.jpg" alt="A tabby cat curled up beside an open book"><h3>In-home cat sitting</h3><p>For the cat who comes running and the one who prefers to watch from under the bed. Plan visits around meals, litter and play.</p><a class="line ask" data-care="Cat sitting" href="#contact">Ask about cat sitting</a></article>
 </div>
 <section class="hike" id="hikes" aria-labelledby="hike-title">
-<figure class="adventure" aria-label="Adventure photos" aria-roledescription="carousel">
+<figure class="adventure" data-gallery aria-label="Adventure photos" aria-roledescription="carousel">
 <img loading="lazy" src="adventure-snow.jpg" width="775" height="1033" style="object-position:50% 41%" alt="Two dogs resting on a boulder among snow-covered evergreens">
 <img loading="lazy" src="adventure-beach.jpg" width="775" height="1033" style="object-position:50% 83%" aria-hidden="true" alt="Two dogs running toward the camera across a beach at low tide">
 <img aria-hidden="true" loading="lazy" src="hike.jpg" width="775" height="1033" alt="A black and tan dog on a blue leash resting at a rocky overlook above the water">
@@ -93,7 +93,23 @@
 </section>
 </div></section>
 <section class="wrap two" id="meet">
-<div class="portrait"><img loading="lazy" src="brenna-owl.jpg" style="object-position:50% 53%" alt="Brenna smiling with an owl perched on her gloved hand"></div>
+<figure class="portrait" data-gallery aria-label="Photos of Brenna" aria-roledescription="carousel">
+<div class="portrait-frame">
+<img loading="lazy" src="brenna-owl.jpg" width="733" height="977" style="object-position:50% 53%" alt="Brenna smiling with an owl perched on her gloved hand">
+<img loading="lazy" src="brenna-beach.jpg" width="733" height="977" style="object-position:50% 46%" aria-hidden="true" alt="Brenna reaching down to greet two dogs on the beach">
+</div>
+<div class="photo-controls" hidden>
+<button type="button" class="photo-toggle" aria-label="Pause slideshow">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/><path d="M7 3l14 9L7 21z"/></svg>
+</button>
+<div class="photo-nav">
+<button type="button" aria-label="Previous photo of Brenna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+<span aria-hidden="true">1 / 2</span>
+<button type="button" aria-label="Next photo of Brenna"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>
+<span class="photo-caption" aria-live="polite" aria-atomic="true"></span>
+</div>
+</figure>
 <div><p class="kicker">Your walker &amp; sitter</p><h2>Meet Brenna</h2>
 <p>Brenna has loved animals of all kinds since she was a child. When you call Happy Snoot, you’ll speak directly with Brenna, the same person who’ll care for your pets.</p>
 <p>Clients mention her patience with slow walkers, her knack for reading dog behavior and the photos she shares while they’re away.</p>
