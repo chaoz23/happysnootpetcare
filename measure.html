@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Happy Snoot site usage</title>
+<script>
+if (parent !== window && location.origin === 'https://happysnootpetcare.com' &&
+    !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+  const id = 'G-RPRDLVZJV0'
+  const source = new URLSearchParams(location.search).get('from')
+  const known = ['google.com','bing.com','duckduckgo.com','facebook.com','instagram.com','nextdoor.com','yelp.com']
+  window.dataLayer = []
+  function gtag(){ window.dataLayer.push(arguments) }
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+  gtag('js',new Date())
+  gtag('config',id,{
+    page_location:location.origin+'/',
+    page_title:'Happy Snoot Pet Care',
+    page_referrer:known.includes(source) ? 'https://'+source+'/' : '',
+    allow_google_signals:false,
+    allow_ad_personalization_signals:false,
+    cookie_expires:0,
+    cookie_prefix:'snoot',
+    cookie_flags:'SameSite=Lax;Secure'
+  })
+  const allowed = new Set([
+    'site_visit','contact_intent','text_intent','inquiry_open','inquiry_start','inquiry_preview',
+    'edit_details','message_click','call_click','copy_success','google_reviews_click',
+    'qr_received','qr_enlarge','qr_message_click','qr_call_click','qr_contact_intent','qr_copy_success',
+    'gallery_hikes','gallery_meet','faq_open'
+  ])
+  for (const s of ['services','hikes','meet','reviews','faq','contact']){
+    allowed.add('view_'+s)
+    allowed.add('nav_'+s)
+  }
+  for (const s of ['walking','dog_sitting','cat_sitting','hiking','meet_greet','question','other']){
+    allowed.add('preview_for_'+s)
+    allowed.add('text_for_'+s)
+  }
+  for (const s of ['walking','dog_sitting','cat_sitting','hikes','meet','hero','faq','contact','header','direct','other']){
+    allowed.add('open_from_'+s)
+    allowed.add('intent_from_'+s)
+  }
+  addEventListener('message',e=>{
+    if (e.origin===location.origin && e.source===parent && allowed.delete(e.data)) gtag('event',e.data)
+  })
+  const tag=document.createElement('script')
+  tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+  tag.async=true
+  document.head.append(tag)
+}
+</script>
+</html>

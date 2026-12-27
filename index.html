@@ -19,10 +19,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=portraits1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Happy Snoot Pet Care","url":"https://happysnootpetcare.com/","image":"https://happysnootpetcare.com/logo.jpg","telephone":"+12066731526","areaServed":"Renton, Washington","openingHours":"Mo-Su 09:00-17:00","sameAs":"https://maps.app.goo.gl/asY6msK4QoMZ1noT6","description":"Daily and weekly dog walking and in-home dog and cat sitting."}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Happy Snoot Pet Care","url":"https://happysnootpetcare.com/","image":"https://happysnootpetcare.com/logo.jpg","telephone":"+12066731526","areaServed":["Renton, Washington","Kennydale, Renton, WA","Skyway, WA","Lakeridge, WA","Rainier Beach, Seattle, WA","Hillman City, Seattle, WA","Columbia City, Seattle, WA","Seward Park, Seattle, WA","Newcastle, WA","Newport, Bellevue, WA"],"openingHours":"Mo-Su 09:00-17:00","sameAs":"https://maps.app.goo.gl/asY6msK4QoMZ1noT6","description":"Daily and weekly dog walking and in-home dog and cat sitting."}
 </script>
 <script defer src="qr.js"></script>
 <script defer src="site.js?v=portraits1"></script>
+<script defer src="metrics.js"></script>
 <style>
 .sitting-photo{position:relative;width:100%;aspect-ratio:1.45;overflow:hidden;border-radius:28px;margin-bottom:1.5rem}
 .sitting-photo img{position:absolute;left:-32%;width:152%;height:100%;object-position:50% 31%;margin:0;border-radius:0}
@@ -128,7 +129,7 @@
 </div></section>
 <section class="wrap faq" id="faq"><div><h2>Before you book</h2><img src="trail.jpg" loading="lazy" alt="Two dogs taking a break on a wooded trail"></div>
 <div class="answers">
-<details open><summary>Which neighborhoods do you serve?</summary><p>Happy Snoot serves Renton, Washington and surrounding areas. Send your neighborhood or ZIP code so Brenna can check whether your stop fits the route. No street address needed.</p></details>
+<details open><summary>Which neighborhoods do you serve?</summary><p>Brenna serves <strong>Renton, including Kennydale</strong>. She also makes visits in Skyway, Lakeridge, Rainier Beach, Hillman City, Columbia City, Seward Park, Newcastle and Newport when they fit her route.</p><p>To <a class="ask line" href="#contact">check availability</a>, send your neighborhood or ZIP code, preferred days and time window. Let her know how flexible the timing is. No street address needed.</p></details>
 <details><summary>How much does pet care cost?</summary><p>The first meet-and-greet is free. For a current rate, tell Brenna how many pets you have, what kind of care you need, your neighborhood and your preferred schedule. <a class="ask line" href="#contact">Request a quote</a></p></details>
 <details id="medication"><summary>What if my pet needs daily medication?</summary><p>Brenna has cared for dogs with diabetes and has experience giving pets pills and injections. When you <a class="ask line" href="#contact" data-care="Multiple services or a question">check availability</a>, mention what your pet needs and when. Brenna will confirm whether she can follow that routine before you book.</p></details>
 <details><summary>How do I get started?</summary><p>Call or text Brenna with your dates and pet details. Once you’ve checked availability and rates, arrange a free introduction to go over routines and see how your pet feels. Your booking is confirmed directly with Brenna.</p></details>
@@ -142,7 +143,7 @@
 <div class="actions"><a class="btn gold ask" href="sms:+12066731526"><svg><use href="#message"/></svg>Text Brenna</a><a class="line" href="tel:+12066731526">(206) 673-1526</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="#home">Happy Snoot Pet Care</a><span>Renton, WA · Women-owned &amp; LGBTQ+ friendly</span><a href="https://maps.app.goo.gl/asY6msK4QoMZ1noT6" target="_blank" rel="noopener">Google Maps</a></div></footer>
+<footer><div class="wrap"><a href="#home">Happy Snoot Pet Care</a><span>Renton, WA · Women-owned &amp; LGBTQ+ friendly</span><a href="https://maps.app.goo.gl/asY6msK4QoMZ1noT6" target="_blank" rel="noopener">Google Maps</a><button id="privacyOpen" type="button" hidden style="font:inherit;font-weight:750;color:inherit;background:none;border:0;cursor:pointer">Privacy</button></div></footer>
 <dialog aria-labelledby="askTitle">
 <button class="close" aria-label="Close" type="button">×</button>
 <h2 id="askTitle">Check availability</h2>
@@ -152,7 +153,7 @@
 <p class="hike-note">Hikes are for existing clients whose dogs Brenna has already approved for the weekly hiking pack.</p>
 <label>Your pets<input name="pets" placeholder="Luna, a dog, and Max, a cat" maxlength="100" required></label>
 <label>Neighborhood or ZIP code<input name="area" placeholder="No street address needed" maxlength="65" required></label>
-<label>Dates or weekly schedule<input name="dates" placeholder="Tuesdays and Thursdays around noon" maxlength="140" required></label>
+<label>Dates or weekly schedule<input name="dates" placeholder="Tuesdays, 11 AM to 1 PM, flexible" maxlength="140" required></label>
 <label>Anything else? (optional)<textarea rows="2" name="notes" maxlength="250" placeholder="Care needs, medication times or questions"></textarea></label>
 <button class="btn dark" type="submit">Preview text</button>
 </form>
@@ -168,5 +169,14 @@
 </aside>
 </div>
 <p class="direct">Or call or text <a href="tel:+12066731526">(206) 673-1526</a> directly.</p>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacyTitle">
+<form method="dialog"><button class="close" aria-label="Close privacy information">×</button></form>
+<h2 id="privacyTitle">Your privacy</h2>
+<p>Your inquiry stays in your browser until you choose to share it. A QR code contains your draft, so only share it with someone you trust. You review and send the text in your messaging app.</p>
+<p>We use Google Analytics to count visits, sections viewed, service choices and contact button clicks. Google processes technical information such as the device type and uses session cookies. We don’t send names, locations you enter, care notes or message drafts to analytics. We don’t use these statistics for advertising.</p>
+<p><a class="line" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses site data</a></p>
+<p id="statsStatus" role="status"></p>
+<button id="statsToggle" class="btn dark" type="button" hidden>Turn off analytics</button>
 </dialog>
 </body></html>
