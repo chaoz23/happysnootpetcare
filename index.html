@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&amp;family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=qr1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Happy Snoot Pet Care","url":"https://happysnootpetcare.com/","image":"https://happysnootpetcare.com/logo.jpg","telephone":"+12066731526","areaServed":"Renton, Washington","openingHours":"Mo-Su 09:00-17:00","sameAs":"https://maps.app.goo.gl/asY6msK4QoMZ1noT6","description":"Daily and weekly dog walking and in-home dog and cat sitting."}
 </script>
-<script defer src="site.js"></script>
+<script defer src="qr.js"></script>
+<script defer src="site.js?v=qr1"></script>
 </head>
 <body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +66,7 @@
 <article><img loading="lazy" src="cat.jpg" alt="A gray cat relaxing at home"><h3>In-home cat sitting</h3><p>For the cat who comes running and the one who prefers to watch from under the bed. Plan visits around meals, litter and play.</p><a class="line ask" data-care="Cat sitting" href="#contact">Ask about cat sitting</a></article>
 </div></div></section>
 <section class="wrap two" id="meet">
-<div class="portrait"><img loading="lazy" src="brenna-owl.jpg" style="object-position:50% 53%" alt="Brenna smiling with an owl perched on her gloved hand"><svg aria-hidden="true"><use href="#paw"/></svg></div>
+<div class="portrait"><img loading="lazy" src="brenna-owl.jpg" style="object-position:50% 53%" alt="Brenna smiling with an owl perched on her gloved hand"></div>
 <div><p class="kicker">Your walker &amp; sitter</p><h2>Meet Brenna</h2>
 <p>Brenna has loved animals of all kinds since she was a child. When you call Happy Snoot, you’ll speak directly with Brenna, the same person who’ll care for your pets.</p>
 <p>Clients mention her patience with slow walkers, her knack for reading dog behavior and the photos she shares while they’re away.</p>
@@ -96,7 +97,7 @@
 <dialog aria-labelledby="askTitle">
 <button class="close" aria-label="Close" type="button">×</button>
 <h2 id="askTitle">Check availability</h2>
-<p>Build a text for Brenna. You’ll review and send it in your messaging app.</p>
+<p id="guide">Build a text for Brenna. You’ll review and send it in your messaging app.</p>
 <form id="inquiry">
 <label>Type of care<select name="care"><option>Dog walking</option><option>Dog sitting</option><option>Cat sitting</option><option>Free meet-and-greet</option><option>Multiple services or a question</option></select></label>
 <label>Your pets<input name="pets" placeholder="Luna, a dog, and Max, a cat" maxlength="100" required></label>
@@ -105,9 +106,17 @@
 <label>Anything else? (optional)<textarea rows="2" name="notes" maxlength="250" placeholder="Favorite activities or care needs"></textarea></label>
 <button class="btn dark" type="submit">Preview text</button>
 </form>
-<div id="preview" hidden><label>Your message<textarea rows="7" id="draft"></textarea></label>
+<div id="preview" hidden>
+<div class="draft-pane"><label>Your message<textarea rows="7" id="draft"></textarea></label>
 <div class="actions"><a class="btn dark" id="sms" href="sms:+12066731526">Open Messages</a><button type="button" id="copy" class="line">Copy text</button></div>
 <p role="status"></p><button class="line" type="button" id="edit">Edit details</button></div>
+<aside id="transfer" hidden aria-labelledby="scanTitle">
+<h3 id="scanTitle">Text from your phone</h3>
+<svg id="code" role="img" aria-label="Scan to open your draft on your phone" shape-rendering="crispEdges"><path id="pixels" fill="#000"/></svg>
+<p id="scanHint">Scan with your camera. On your phone, tap Open Messages.</p>
+<button id="zoom" type="button" class="line" aria-expanded="false" aria-controls="code" hidden>Enlarge code</button>
+</aside>
+</div>
 <p class="direct">Or call or text <a href="tel:+12066731526">(206) 673-1526</a> directly.</p>
 </dialog>
 </body></html>
