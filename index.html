@@ -23,6 +23,11 @@
 </script>
 <script defer src="qr.js"></script>
 <script defer src="site.js?v=portraits1"></script>
+<style>
+.sitting-photo{position:relative;width:100%;aspect-ratio:1.45;overflow:hidden;border-radius:28px;margin-bottom:1.5rem}
+.sitting-photo img{position:absolute;left:-32%;width:152%;height:100%;object-position:50% 31%;margin:0;border-radius:0}
+@media(max-width:740px){.sitting-photo{margin-bottom:1.1rem}}
+</style>
 </head>
 <body id="home">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -62,7 +67,7 @@
 <h2>Care that fits their routine</h2>
 <div class="cards">
 <article><img loading="lazy" src="leashes.jpg" style="object-position:50% 86%" alt="Three dogs walking side by side on colorful leashes along a neighborhood street"><h3>Dog walking</h3><p>A brisk loop or a slow sniff around the block. Choose a daily or weekly schedule and tell Brenna what pace suits your dog.</p><a class="line ask" data-care="Dog walking" href="#contact">Ask about walks</a></article>
-<article><img loading="lazy" src="dog-sitting.jpg" style="object-position:50% 78%" alt="A dog in a purple bandana lying belly-up on a bed"><h3>In-home dog sitting</h3><p>Keep familiar surroundings and favorite routines while you’re away. Share your dog’s mealtimes, potty breaks and usual walks.</p><a class="line ask" data-care="Dog sitting" href="#contact">Ask about dog sitting</a></article>
+<article><div class="sitting-photo"><img loading="lazy" src="senior-dog.jpg" alt="A senior dog tucked under green and gray blankets on a chair"></div><h3>In-home dog sitting</h3><p>Keep familiar surroundings and favorite routines while you’re away. Share your dog’s mealtimes, potty breaks and usual walks.</p><a class="line ask" data-care="Dog sitting" href="#contact">Ask about dog sitting</a></article>
 <article><img loading="lazy" src="cat-book.jpg" alt="A tabby cat curled up beside an open book"><h3>In-home cat sitting</h3><p>For the cat who comes running and the one who prefers to watch from under the bed. Plan visits around meals, litter and play.</p><a class="line ask" data-care="Cat sitting" href="#contact">Ask about cat sitting</a></article>
 </div>
 <section class="hike" id="hikes" aria-labelledby="hike-title">
