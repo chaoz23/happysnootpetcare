@@ -102,7 +102,7 @@
 }
 </script>
 <script defer src="qr.js"></script>
-<script defer src="site.js?v=friend1"></script>
+<script defer src="site.js?v=text2"></script>
 <script defer src="metrics.js?v=friend1"></script>
 <style>
 .sitting-photo{position:relative;width:100%;aspect-ratio:1.45;overflow:hidden;border-radius:28px;margin-bottom:1.5rem}
@@ -300,11 +300,11 @@
 <label>Your pets<input name="pets" placeholder="Luna, a dog, and Max, a cat" maxlength="100" required></label>
 <label>Neighborhood or ZIP code<input name="area" placeholder="No street address needed" maxlength="65" required></label>
 <label>Dates or weekly schedule<input name="dates" placeholder="Tuesdays, 11 AM to 1 PM, flexible" maxlength="140" required></label>
-<label>Anything else? (optional)<textarea rows="2" name="notes" maxlength="250" placeholder="Care needs, medication times or questions"></textarea></label>
+<label>Anything else? (optional)<textarea rows="2" name="notes" maxlength="750" placeholder="Care needs, medication times or questions"></textarea></label>
 <button class="btn dark" type="submit">Preview text</button>
 </form>
 <div id="preview" hidden>
-<div class="draft-pane"><label>Your message<textarea rows="7" id="draft"></textarea></label>
+<div class="draft-pane"><label><span id="draftTitle" tabindex="-1">Your message</span><textarea rows="10" id="draft"></textarea></label>
 <div class="actions"><a class="btn dark" id="sms" href="sms:+12066731526">Open Messages</a><button type="button" id="copy" class="line">Copy text</button></div>
 <p role="status"></p><button class="line" type="button" id="edit">Edit details</button></div>
 <aside id="transfer" hidden aria-labelledby="scanTitle">

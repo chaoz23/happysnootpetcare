@@ -74,20 +74,51 @@ function updateSMS(){
   syncQR()
 }
 draft.oninput=updateSMS
+// Keep the client's words and paragraph breaks. Only split long blocks at sentence boundaries.
+function formatNotes(text){
+  if(text.length<=180 || typeof Intl==='undefined' || typeof Intl.Segmenter!=='function') return text
+  const sentences=new Intl.Segmenter('en',{granularity:'sentence'})
+  return text.split('\n').map(line=>{
+    if(line.length<=180) return line
+    const paragraphs=[]
+    let current=''
+    for(const {segment} of sentences.segment(line)){
+      if(current && current.length+segment.length>180){
+        paragraphs.push(current.trimEnd())
+        current=''
+      }
+      current+=segment
+    }
+    return [...paragraphs,current].join('\n\n')
+  }).join('\n')
+}
+const requests={
+  'Dog walking':'Could you share your availability and rates for dog walking?',
+  'Dog sitting':'Could you share your availability and rates for dog sitting?',
+  'Cat sitting':'Could you share your availability and rates for cat sitting?',
+  'Free meet-and-greet':'Could we arrange a free meet-and-greet?',
+  'Multiple services or a question':'Could we talk about care options and rates?'
+}
 form.onsubmit=e=>{
   e.preventDefault()
   const {care,pets,area,dates,notes}=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
-  const question=care==='Free meet-and-greet'?'Could we arrange a free meet-and-greet?':'Could you confirm availability and rates?'
   const hike=care==='One-off hike'
-  const lines=hike
-    ? ['Hi Brenna! Could we schedule a one-off hike?', 'Dog: '+pets, 'Area: '+area, 'Preferred dates: '+dates, notes, 'What distance would you recommend, and how much would it cost?']
-    : [referredVisit ? 'Hi Brenna! A friend recommended Happy Snoot.' : 'Hi Brenna! I found Happy Snoot online.', 'Care: '+care,'Pets: '+pets,'Area: '+area,'Schedule: '+dates,notes,question]
-  draft.value=lines.filter(Boolean).join('\n')
+  const source=referredVisit ? 'A friend recommended Happy Snoot.' : 'I found Happy Snoot online.'
+  const question=requests[care] || 'Could you confirm availability and rates?'
+  const opening=hike ? 'Hi Brenna! Could we schedule a one-off hike?' : 'Hi Brenna! '+source+'\n'+question
+  draft.value=[
+    opening,
+    'Area: '+area+'\nDates: '+dates,
+    (hike?'Dog: ':'Pets: ')+pets,
+    notes && 'Notes: '+formatNotes(notes),
+    hike && 'What distance would you recommend, and how much would it cost?'
+  ].filter(Boolean).join('\n\n')
   form.hidden=true
   preview.hidden=false
   updateSMS()
   dialog.scrollTop=0
-  draft.focus()
+  draft.scrollTop=0
+  get('draftTitle').focus({preventScroll:true})
 }
 get('copy').onclick=async()=>{
   try{
